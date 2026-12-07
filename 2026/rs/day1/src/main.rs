@@ -1,19 +1,17 @@
-use std::fs;
-use std::collections::HashMap;
+use std::{fs, collections::HashMap, error::Error};
 
-fn main() {
+fn main() -> Result<(), Box<dyn Error>>  {
     let mut inputs: Vec<i32> = Vec::new();
-    let file_contents = fs::read_to_string("input1.txt").unwrap();
+    let file_contents = fs::read_to_string("input1.txt")?;
     
     for line in file_contents.lines() {
-        inputs.push(line.parse().unwrap());
+        inputs.push(line.trim().parse()?);
     }
     
     let mut counters = HashMap::new();
 
     for input in inputs {
-        let count = counters.entry(input).or_insert(0);
-        *count += 1;
+        *counters.entry(input).or_insert(0) += 1;
     }
 
     let mut first = (0, 0);
@@ -50,4 +48,6 @@ fn main() {
 
     println!("Top three least frequent: {:?}, {:?}, {:?}", least, second_least, third_least);
     println!("Product: {:?}", least.0 * second_least.0 * third_least.0);
+
+    Ok(())
 }
