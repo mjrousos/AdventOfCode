@@ -1,4 +1,4 @@
-﻿enum Waypoint { r, o, y, g, b, v };
+﻿enum Waypoint { r, o, y, g, b, v }
 
 class Robot(Waypoint CurrentWaypoint)
 {
@@ -22,7 +22,9 @@ class Program
     {
         var robot = new Robot(Waypoint.r);
         var instructions = File.ReadAllText("input.txt")
-            .Select(c => Enum.Parse<Waypoint>(c.ToString()));
+            .Trim()
+            .Select(c => Enum.Parse<Waypoint>(c.ToString()))
+            .ToArray();
 
         var totalDistance = 0;
         foreach (var instruction in instructions)
