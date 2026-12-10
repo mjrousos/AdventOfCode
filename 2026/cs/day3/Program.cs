@@ -1,6 +1,4 @@
-﻿using System.IO;
-
-var lines = File.ReadAllLines("input.txt");
+﻿var lines = File.ReadAllLines("input.txt");
 
 var width = lines[0].Length;
 var height = lines.Length;
