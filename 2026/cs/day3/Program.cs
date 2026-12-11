@@ -60,21 +60,21 @@ int CountRotatedSquares(bool[,] positions, (int x, int y) topLeft)
 
     var count = 0;
 
-    for (var xdiff = 1; topLeft.x + xdiff < positions.GetLength(0); xdiff++)
+    for (var xDiff = 1; topLeft.x + xDiff < positions.GetLength(0); xDiff++)
     {
-        for (var ydiff = 0; topLeft.y + ydiff < positions.GetLength(1); ydiff++)
+        for (var yDiff = 0; topLeft.y + yDiff < positions.GetLength(1); yDiff++)
         {
-            if (xdiff == 0 && ydiff == 0) continue;
+            if (xDiff == 0 && yDiff == 0) continue;
 
-            var corner = (x: topLeft.x + xdiff, y: topLeft.y + ydiff);
+            var corner = (x: topLeft.x + xDiff, y: topLeft.y + yDiff);
             if (corner.x >= positions.GetLength(0) || corner.y >= positions.GetLength(1) || corner.x < 0 || corner.y < 0) continue;
             if (!positions[corner.x, corner.y]) continue;
 
-            corner = (x: corner.x - ydiff, y: corner.y + xdiff);
+            corner = (x: corner.x - yDiff, y: corner.y + xDiff);
             if (corner.x >= positions.GetLength(0) || corner.y >= positions.GetLength(1) || corner.x < 0 || corner.y < 0) continue;
             if (!positions[corner.x, corner.y]) continue;
 
-            corner = (x: corner.x - xdiff, y: corner.y - ydiff);
+            corner = (x: corner.x - xDiff, y: corner.y - yDiff);
             if (corner.x >= positions.GetLength(0) || corner.y >= positions.GetLength(1) || corner.x < 0 || corner.y < 0) continue;
             if (!positions[corner.x, corner.y]) continue;
 
