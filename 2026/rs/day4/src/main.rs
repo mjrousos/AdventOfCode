@@ -29,31 +29,22 @@ fn check_key(key: &mut [u8], pattern: &[u8]) -> bool {
 
 fn find_shortest_key(input: &[u8]) -> usize {
     let mut key = vec![0; 0];
-    let mut solution_found = false;
 
-    while key.len() <= input.len() {
+    'outer: while key.len() <= input.len() {
         key = vec![0; key.len() + 1];
-        solution_found = true;
         
         let mut i = 0;
         while i < input.len() {
             if !check_key(&mut key, &input[i..]) {
-                solution_found = false;
-                break;
+                continue 'outer;
             }
             i += key.len();
         }
 
-        if solution_found {
-            break;
-        }
+        return key.len();
     }
 
-    if !solution_found {
-        panic!("No solution found for input {:?}", input);
-    }
-
-    return key.len();
+    panic!("No solution found for input {:?}", input);
 }
 
 // Alternate implementation of find_shortest_key using iterator methods
