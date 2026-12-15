@@ -11,7 +11,7 @@
         _ => throw new InvalidOperationException($"Invalid character: {input}")
     };
 
-bool CheckKey(byte[] key, string input)
+bool CheckKey(byte[] key, ReadOnlySpan<char> input)
 {
     if (key.Length < input.Length)
     {
@@ -37,34 +37,28 @@ bool CheckKey(byte[] key, string input)
     return true;
 }
 
-int FindShortestKey(string input)
+int FindShortestKey(ReadOnlySpan<char> input)
 {
-    var key = new byte[0];
-    var solutionFound = false;
+    var key = Array.Empty<byte>();
 
-    while (key.Length < input.Length && !solutionFound)
+    outer: while (key.Length < input.Length)
     {
         key = new byte[key.Length + 1];
 
         var index = 0;
-        solutionFound = true;
 
         while (index < input.Length)
         {
             if (!CheckKey(key, input[index..Math.Min(index + key.Length, input.Length)]))
             {
-                solutionFound = false;
-                break;
+                continue outer;
             }
 
             index += key.Length;
         }
-    }    
 
-    if (!solutionFound)
-    {
-        throw new InvalidOperationException("No valid key found.");
-    }
+        return key.Length;
+    }    
 
     return key.Length;
 }

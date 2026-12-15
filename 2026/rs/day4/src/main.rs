@@ -56,6 +56,14 @@ fn find_shortest_key(input: &[u8]) -> usize {
     return key.len();
 }
 
+// Alternate implementation of find_shortest_key using iterator methods
+fn find_shortest_key_alternate(input: &[u8]) -> usize {
+    (1..=input.len()).find(|&len| {
+        let mut key = vec![0; len];
+        input.chunks(len).all(|block| check_key(&mut key, block))
+    }).unwrap_or_else(|| panic!("No solution found for input {:?}", input))
+}
+
 fn main() -> Result<(), Box<dyn Error>> {
     let input_str = fs::read_to_string("input.txt")?
         .lines()
@@ -75,7 +83,8 @@ fn main() -> Result<(), Box<dyn Error>> {
     println!("Total key length: {}", total_key_length);
 
     let input_str = fs::read_to_string("input.txt")?
-        .replace("\r\n", "")
+        .replace("\n", "")
+        .replace("\r", "")
         .chars()
         .map(|c| get_character_value(c).map_err(|c| format!("Unexpected character: {}", c)))
         .collect::<Result<Vec<u8>, _>>()?;
